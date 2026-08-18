@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>스마트 마진율 & 비즈니스 계산기 | Pro Margin Calculator</title>
+  <meta name="description" content="쇼핑몰 원가, 판매가, 수수료, 부가세를 반영한 정밀 마진율 계산기 및 일반, 할인율, 손익분기점 종합 계산 서비스">
+  <meta name="keywords" content="마진율 계산기, 마크업 계산기, 스마트스토어 수수료, 쿠팡 수수료, 손익분기점 계산기, 할인율 계산기, 이익률 계산기">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+  <!-- Background Glow FX -->
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
+  <div class="bg-glow glow-3"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>MarginPro <span class="badge">PRO</span></h1>
+          <p class="subtitle">스마트 마진율 & 비즈니스 솔루션</p>
+        </div>
+      </div>
+
+      <!-- Action Controls -->
+      <div class="header-controls">
+        <button id="soundToggleBtn" class="icon-btn" title="사운드 피드백 토글" aria-label="사운드 피드백">
+          <svg class="sound-on-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <svg class="sound-off-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <button id="themeToggleBtn" class="icon-btn" title="테마 변경 (다크/라이트)" aria-label="테마 전환">
+          <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button id="historyToggleBtn" class="icon-btn pill-btn" title="계산 기록">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>기록</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="marginTab">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="20" x2="18" y2="10"></line>
+          <line x1="12" y1="20" x2="12" y2="4"></line>
+          <line x1="6" y1="20" x2="6" y2="14"></line>
+        </svg>
+        <span>마진율 계산기</span>
+      </button>
+      <button class="nav-tab" data-tab="generalTab">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+          <line x1="8" y1="6" x2="16" y2="6"></line>
+          <line x1="16" y1="14" x2="16" y2="18"></line>
+          <path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"></path>
+        </svg>
+        <span>일반 계산기</span>
+      </button>
+      <button class="nav-tab" data-tab="discountTab">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+          <line x1="7" y1="7" x2="7.01" y2="7"></line>
+        </svg>
+        <span>할인율 계산기</span>
+      </button>
+      <button class="nav-tab" data-tab="breakevenTab">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+        </svg>
+        <span>손익분기점(BP)</span>
+      </button>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <!-- ================= TAB 1: MARGIN CALCULATOR ================= -->
+      <section id="marginTab" class="tab-pane active">
+        <div class="margin-grid">
+
+          <!-- Left Side: Input Panel -->
+          <div class="glass-card input-card">
+            <div class="card-header">
+              <h2>조건 입력</h2>
+              <button id="resetMarginBtn" class="text-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M23 4v6h-6"></path>
+                  <path d="M1 20v-6h6"></path>
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                </svg>
+                초기화
+              </button>
+            </div>
+
+            <!-- Calculation Target Switcher -->
+            <div class="mode-selector">
+              <label class="mode-label">계산 목적:</label>
+              <div class="mode-chips">
+                <button class="mode-chip active" data-mode="marginFromPrices">마진율 계산 (원가 + 판매가)</button>
+                <button class="mode-chip" data-mode="priceFromMargin">판매가 역산 (원가 + 마진율)</button>
+                <button class="mode-chip" data-mode="costFromPrice">원가 역산 (판매가 + 마진율)</button>
+              </div>
+            </div>
+
+            <!-- Inputs Form -->
+            <div class="form-group" id="costGroup">
+              <label for="costInput">매입 원가 (Cost Price)</label>
+              <div class="input-wrapper">
+                <span class="currency">₩</span>
+                <input type="text" id="costInput" placeholder="0" inputmode="numeric">
+                <button class="clear-input-btn" aria-label="입력 지우기">&times;</button>
+              </div>
+            </div>
+
+            <div class="form-group" id="sellingPriceGroup">
+              <label for="sellingInput">판매 가격 (Selling Price)</label>
+              <div class="input-wrapper">
+                <span class="currency">₩</span>
+                <input type="text" id="sellingInput" placeholder="0" inputmode="numeric">
+                <button class="clear-input-btn" aria-label="입력 지우기">&times;</button>
+              </div>
+            </div>
+
+            <div class="form-group" id="targetMarginGroup">
+              <label for="marginInput">목표 마진율 (Target Margin %)</label>
+              <div class="input-wrapper">
+                <input type="text" id="marginInput" placeholder="20" inputmode="decimal">
+                <span class="unit">%</span>
+              </div>
+              <!-- Quick Presets -->
+              <div class="preset-chips">
+                <button class="preset-btn" data-val="10">10%</button>
+                <button class="preset-btn" data-val="15">15%</button>
+                <button class="preset-btn" data-val="20">20%</button>
+                <button class="preset-btn" data-val="30">30%</button>
+                <button class="preset-btn" data-val="40">40%</button>
+                <button class="preset-btn" data-val="50">50%</button>
+              </div>
+            </div>
+
+            <!-- Additional Business Fees & Taxes Section -->
+            <div class="accordion-item expanded">
+              <div class="accordion-header" id="accordionToggle">
+                <span>플랫폼 수수료 & 부가세 설정</span>
+                <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+              <div class="accordion-body">
+                <!-- Platform Fee Select -->
+                <div class="form-group">
+                  <label for="platformSelect">판매 플랫폼 프리셋</label>
+                  <select id="platformSelect">
+                    <option value="custom">직접 입력</option>
+                    <option value="3.63">네이버 스마트스토어 (3.63%)</option>
+                    <option value="10.8">쿠팡 아이템위너 (~10.8%)</option>
+                    <option value="13.0">11번가 / G마켓 / 옥션 (~13.0%)</option>
+                    <option value="15.0">무신사 / 29CM / 아이디어스 (~15.0%)</option>
+                    <option value="6.8">배달의민족 (~6.8%)</option>
+                    <option value="0">수수료 없음 (0%)</option>
+                  </select>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group half">
+                    <label for="feeInput">플랫폼 수수료율</label>
+                    <div class="input-wrapper">
+                      <input type="text" id="feeInput" value="0" inputmode="decimal">
+                      <span class="unit">%</span>
+                    </div>
+                  </div>
+
+                  <div class="form-group half">
+                    <label for="vatSelect">부가세(VAT) 처리</label>
+                    <select id="vatSelect">
+                      <option value="include">판매가에 부가세 포함 (10%)</option>
+                      <option value="exclude">부가세 별도 (10% 추가)</option>
+                      <option value="none">면세/미반영 (0%)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="shippingCostInput">추가 고정비/배송비 (원/건당)</label>
+                  <div class="input-wrapper">
+                    <span class="currency">₩</span>
+                    <input type="text" id="shippingCostInput" placeholder="0" inputmode="numeric">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Side: Results & Chart Panel -->
+          <div class="results-column">
+
+            <!-- Primary Metrics Summary Cards -->
+            <div class="metrics-grid">
+              <div class="metric-card main-highlight">
+                <span class="metric-label">순 마진율 (Net Margin)</span>
+                <div class="metric-value-row">
+                  <span id="resMarginRate" class="metric-value accent-green">0.0%</span>
+                  <button class="copy-chip" data-copy="resMarginRate" title="복사">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  </button>
+                </div>
+                <span class="metric-sub" id="resMarginSub">매출 대비 순이익 비중</span>
+              </div>
+
+              <div class="metric-card">
+                <span class="metric-label">순 마진액 (Net Profit)</span>
+                <div class="metric-value-row">
+                  <span id="resProfitAmount" class="metric-value">₩ 0</span>
+                  <button class="copy-chip" data-copy="resProfitAmount" title="복사">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  </button>
+                </div>
+                <span class="metric-sub" id="resProfitSub">건당 실제 수익</span>
+              </div>
+
+              <div class="metric-card">
+                <span class="metric-label">권장/최종 판매가</span>
+                <div class="metric-value-row">
+                  <span id="resSellingPrice" class="metric-value">₩ 0</span>
+                  <button class="copy-chip" data-copy="resSellingPrice" title="복사">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  </button>
+                </div>
+                <span class="metric-sub">플랫폼 수수료 포함</span>
+              </div>
+
+              <div class="metric-card">
+                <span class="metric-label">마크업 비율 (Markup)</span>
+                <div class="metric-value-row">
+                  <span id="resMarkupRate" class="metric-value">0.0%</span>
+                  <button class="copy-chip" data-copy="resMarkupRate" title="복사">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  </button>
+                </div>
+                <span class="metric-sub">원가 대비 마진 비율</span>
+              </div>
+            </div>
+
+            <!-- Visual Breakdown Chart & Detailed Table -->
+            <div class="glass-card chart-card">
+              <h3>매출 구성 및 비용 분석</h3>
+              <div class="chart-flex">
+                <div class="canvas-wrapper">
+                  <canvas id="marginChart" width="220" height="220"></canvas>
+                  <div class="chart-center-text">
+                    <span class="center-title">순마진</span>
+                    <span id="chartCenterVal" class="center-val">0%</span>
+                  </div>
+                </div>
+
+                <div class="breakdown-list">
+                  <div class="breakdown-item">
+                    <div class="legend-color color-cost"></div>
+                    <div class="item-info">
+                      <span class="item-name">매입 원가</span>
+                      <span id="breakdownCost" class="item-val">₩ 0 (0%)</span>
+                    </div>
+                  </div>
+                  <div class="breakdown-item">
+                    <div class="legend-color color-fee"></div>
+                    <div class="item-info">
+                      <span class="item-name">플랫폼 수수료</span>
+                      <span id="breakdownFee" class="item-val">₩ 0 (0%)</span>
+                    </div>
+                  </div>
+                  <div class="breakdown-item">
+                    <div class="legend-color color-vat"></div>
+                    <div class="item-info">
+                      <span class="item-name">예상 부가세</span>
+                      <span id="breakdownVat" class="item-val">₩ 0 (0%)</span>
+                    </div>
+                  </div>
+                  <div class="breakdown-item">
+                    <div class="legend-color color-shipping"></div>
+                    <div class="item-info">
+                      <span class="item-name">기타 비용/배송비</span>
+                      <span id="breakdownShipping" class="item-val">₩ 0 (0%)</span>
+                    </div>
+                  </div>
+                  <div class="breakdown-item highlight-item">
+                    <div class="legend-color color-profit"></div>
+                    <div class="item-info">
+                      <span class="item-name">최종 순이익</span>
+                      <span id="breakdownProfit" class="item-val accent-green">₩ 0 (0%)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Save Record Button -->
+              <div class="card-footer-actions">
+                <button id="saveRecordBtn" class="primary-btn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                    <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                    <polyline points="7 3 7 8 15 8"></polyline>
+                  </svg>
+                  계산 결과 기록 저장
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: GENERAL CALCULATOR ================= -->
+      <section id="generalTab" class="tab-pane">
+        <div class="calc-center-wrapper">
+          <div class="glass-card calc-card">
+            
+            <!-- Calculator Screen -->
+            <div class="calc-screen">
+              <div id="calcHistoryExpr" class="screen-history"></div>
+              <div id="calcDisplayVal" class="screen-main">0</div>
+            </div>
+
+            <!-- Keypad Matrix -->
+            <div class="calc-keypad">
+              <button class="key key-func" data-key="mc">MC</button>
+              <button class="key key-func" data-key="mr">MR</button>
+              <button class="key key-func" data-key="mplus">M+</button>
+              <button class="key key-func" data-key="mminus">M-</button>
+
+              <button class="key key-danger" data-key="clear">AC</button>
+              <button class="key key-action" data-key="backspace">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
+                  <line x1="18" y1="9" x2="12" y2="15"></line>
+                  <line x1="12" y1="9" x2="18" y2="15"></line>
+                </svg>
+              </button>
+              <button class="key key-action" data-key="%">%</button>
+              <button class="key key-op" data-key="/">÷</button>
+
+              <button class="key key-num" data-key="7">7</button>
+              <button class="key key-num" data-key="8">8</button>
+              <button class="key key-num" data-key="9">9</button>
+              <button class="key key-op" data-key="*">×</button>
+
+              <button class="key key-num" data-key="4">4</button>
+              <button class="key key-num" data-key="5">5</button>
+              <button class="key key-num" data-key="6">6</button>
+              <button class="key key-op" data-key="-">-</button>
+
+              <button class="key key-num" data-key="1">1</button>
+              <button class="key key-num" data-key="2">2</button>
+              <button class="key key-num" data-key="3">3</button>
+              <button class="key key-op" data-key="+">+</button>
+
+              <button class="key key-num" data-key="pm">±</button>
+              <button class="key key-num" data-key="0">0</button>
+              <button class="key key-num" data-key=".">.</button>
+              <button class="key key-equal" data-key="=">=</button>
+            </div>
+            
+            <p class="calc-hint">💡 키보드 숫자패드 및 +, -, *, /, Enter, Backspace 입력이 지원됩니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: DISCOUNT CALCULATOR ================= -->
+      <section id="discountTab" class="tab-pane">
+        <div class="two-column-layout">
+          <div class="glass-card">
+            <h2>할인율 / 할인가 계산</h2>
+            <div class="form-group">
+              <label for="discOriginalPrice">정상가 (Original Price)</label>
+              <div class="input-wrapper">
+                <span class="currency">₩</span>
+                <input type="text" id="discOriginalPrice" placeholder="100,000" inputmode="numeric">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group half">
+                <label for="discRateInput">할인율 (%)</label>
+                <div class="input-wrapper">
+                  <input type="text" id="discRateInput" placeholder="20" inputmode="decimal">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <div class="form-group half">
+                <label for="discAmountInput">할인 금액 (₩)</label>
+                <div class="input-wrapper">
+                  <span class="currency">₩</span>
+                  <input type="text" id="discAmountInput" placeholder="20,000" inputmode="numeric">
+                </div>
+              </div>
+            </div>
+
+            <div class="preset-chips">
+              <button class="disc-preset-btn" data-val="10">10% Off</button>
+              <button class="disc-preset-btn" data-val="20">20% Off</button>
+              <button class="disc-preset-btn" data-val="30">30% Off</button>
+              <button class="disc-preset-btn" data-val="50">50% Off</button>
+              <button class="disc-preset-btn" data-val="70">70% Off</button>
+            </div>
+          </div>
+
+          <div class="glass-card result-summary-card">
+            <h2>계산 결과</h2>
+            <div class="big-result-box">
+              <span class="result-label">최종 할인가 (Final Sale Price)</span>
+              <span id="discFinalPriceVal" class="big-val accent-green">₩ 0</span>
+            </div>
+
+            <div class="result-detail-list">
+              <div class="detail-row">
+                <span>정상 가격</span>
+                <span id="discResOrig">₩ 0</span>
+              </div>
+              <div class="detail-row">
+                <span>총 할인 금액 (절약)</span>
+                <span id="discResSaved" class="accent-orange">₩ 0</span>
+              </div>
+              <div class="detail-row">
+                <span>적용 할인율</span>
+                <span id="discResPercent">0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: BREAK-EVEN POINT CALCULATOR ================= -->
+      <section id="breakevenTab" class="tab-pane">
+        <div class="two-column-layout">
+          <div class="glass-card">
+            <h2>손익분기점 (BP) 분석</h2>
+            <p class="card-desc">고정비와 개당 변동비를 바탕으로 손실을 면하고 이익이 발생하는 최소 판매량을 계산합니다.</p>
+
+            <div class="form-group">
+              <label for="bpFixedCost">월 총 고정비 (임대료, 인건비, 마케팅비 등)</label>
+              <div class="input-wrapper">
+                <span class="currency">₩</span>
+                <input type="text" id="bpFixedCost" placeholder="3,000,000" inputmode="numeric">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group half">
+                <label for="bpSellingPrice">개당 판매 가격</label>
+                <div class="input-wrapper">
+                  <span class="currency">₩</span>
+                  <input type="text" id="bpSellingPrice" placeholder="50,000" inputmode="numeric">
+                </div>
+              </div>
+              <div class="form-group half">
+                <label for="bpVariableCost">개당 변동비 (원가, 수수료, 포장비)</label>
+                <div class="input-wrapper">
+                  <span class="currency">₩</span>
+                  <input type="text" id="bpVariableCost" placeholder="30,000" inputmode="numeric">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card result-summary-card">
+            <h2>목표 손익분기점 결과</h2>
+            
+            <div class="metrics-grid bp-metrics">
+              <div class="metric-card main-highlight">
+                <span class="metric-label">필요 최소 판매 수량</span>
+                <span id="bpUnitsVal" class="metric-value accent-green">0 개</span>
+                <span class="metric-sub">이 수량 이상 판매 시 이익 발생</span>
+              </div>
+
+              <div class="metric-card">
+                <span class="metric-label">손익분기점 매출액</span>
+                <span id="bpRevenueVal" class="metric-value">₩ 0</span>
+                <span class="metric-sub">월 최소 달성 매출</span>
+              </div>
+
+              <div class="metric-card">
+                <span class="metric-label">개당 공헌이익</span>
+                <span id="bpContribMarginVal" class="metric-value">₩ 0</span>
+                <span class="metric-sub">판매가 - 변동비</span>
+              </div>
+
+              <div class="metric-card">
+                <span class="metric-label">공헌이익률</span>
+                <span id="bpContribRateVal" class="metric-value">0.0%</span>
+                <span class="metric-sub">매출 대비 공헌이익 비율</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>© 2026 MarginPro Calculator. Precise Profit & Pricing Decision System.</p>
+    </footer>
+  </div>
+
+  <!-- Slide-over History Drawer -->
+  <aside id="historyDrawer" class="history-drawer">
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <div class="drawer-content glass-card">
+      <div class="drawer-header">
+        <h3>계산 기록 (History)</h3>
+        <button id="closeDrawerBtn" class="icon-btn" aria-label="닫기">&times;</button>
+      </div>
+
+      <div class="drawer-actions">
+        <button id="exportCsvBtn" class="text-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          CSV 내보내기
+        </button>
+        <button id="clearHistoryBtn" class="text-btn danger-text">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+          전체 비우기
+        </button>
+      </div>
+
+      <div id="historyList" class="history-list">
+        <div class="empty-state">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <p>저장된 계산 기록이 없습니다.</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
